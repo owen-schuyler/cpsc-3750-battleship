@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Battleship MVP</title>
+  <title>Battleship V2+</title>
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
@@ -11,32 +11,54 @@
     <div class="brand">
       <div class="logo">⚓</div>
       <div>
-        <h1>Battleship</h1>
-        <p class="sub">Single-player vs Computer • Server owns truth</p>
+        <h1>Battleship V2+</h1>
+        <p class="sub">Turn-based • Computer fires back • Server owns state</p>
       </div>
     </div>
 
     <div class="scorecard">
       <div class="score-row">
-        <span class="label">Hits</span>
-        <span id="hitsCount" class="value">0</span>
+        <span class="label">Phase</span>
+        <span id="phase" class="value">—</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="score-row">
+        <span class="label">Your shots</span>
+        <span id="pShots" class="value">0</span>
       </div>
       <div class="score-row">
-        <span class="label">Misses</span>
-        <span id="missesCount" class="value">0</span>
+        <span class="label">Your accuracy</span>
+        <span id="pAcc" class="value">0%</span>
       </div>
       <div class="score-row">
-        <span class="label">Shots</span>
-        <span id="shotsCount" class="value">0</span>
+        <span class="label">Enemy cells left</span>
+        <span id="enemyLeft" class="value">?</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="score-row">
+        <span class="label">Computer shots</span>
+        <span id="cShots" class="value">0</span>
       </div>
       <div class="score-row">
-        <span class="label">Accuracy</span>
-        <span id="accuracy" class="value">0%</span>
+        <span class="label">Computer accuracy</span>
+        <span id="cAcc" class="value">0%</span>
       </div>
       <div class="score-row">
-        <span class="label">Ship cells left</span>
-        <span id="shipsRemaining" class="value">?</span>
+        <span class="label">Your cells left</span>
+        <span id="youLeft" class="value">?</span>
       </div>
+
+      <div class="divider"></div>
+
+      <label class="label small">Difficulty</label>
+      <select id="difficulty" class="select">
+        <option value="random">Random</option>
+        <option value="hunt" selected>Hunt/Target</option>
+      </select>
 
       <button id="newGameBtn" class="btn">New Game</button>
     </div>
@@ -45,24 +67,31 @@
   <main class="wrap">
     <section class="panel">
       <div class="panel-head">
-        <h2>Fire a shot</h2>
+        <h2>Enemy Waters (click to fire)</h2>
         <div id="status" class="status">Loading…</div>
       </div>
-
-      <div id="grid" class="grid" aria-label="Battleship grid"></div>
-
+      <div id="enemyGrid" class="grid" aria-label="Enemy grid"></div>
       <div class="legend">
         <div class="chip hit">Red = Hit</div>
         <div class="chip miss">Green = Miss</div>
         <div class="chip idle">Navy = Unknown</div>
       </div>
-
-      <div class="note">
-        Coordinates are <strong>A1</strong> – <strong>J10</strong>. Click a cell to fire.
-      </div>
     </section>
 
     <section class="panel">
+      <div class="panel-head">
+        <h2>Your Fleet (computer fires here)</h2>
+        <div class="small">Ships shown in gray</div>
+      </div>
+      <div id="playerGrid" class="grid" aria-label="Player grid"></div>
+      <div class="legend">
+        <div class="chip ship">Gray = Your Ship</div>
+        <div class="chip hit">Red = Computer Hit</div>
+        <div class="chip miss">Green = Computer Miss</div>
+      </div>
+    </section>
+
+    <section class="panel historyPanel">
       <div class="panel-head">
         <h2>Turn history</h2>
         <div class="small">Newest first</div>
