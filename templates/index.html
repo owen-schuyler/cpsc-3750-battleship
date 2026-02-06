@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Battleship MVP</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">⚓</div>
+      <div>
+        <h1>Battleship</h1>
+        <p class="sub">Single-player vs Computer • Server owns truth</p>
+      </div>
+    </div>
+
+    <div class="scorecard">
+      <div class="score-row">
+        <span class="label">Hits</span>
+        <span id="hitsCount" class="value">0</span>
+      </div>
+      <div class="score-row">
+        <span class="label">Misses</span>
+        <span id="missesCount" class="value">0</span>
+      </div>
+      <div class="score-row">
+        <span class="label">Shots</span>
+        <span id="shotsCount" class="value">0</span>
+      </div>
+      <div class="score-row">
+        <span class="label">Accuracy</span>
+        <span id="accuracy" class="value">0%</span>
+      </div>
+      <div class="score-row">
+        <span class="label">Ship cells left</span>
+        <span id="shipsRemaining" class="value">?</span>
+      </div>
+
+      <button id="newGameBtn" class="btn">New Game</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Fire a shot</h2>
+        <div id="status" class="status">Loading…</div>
+      </div>
+
+      <div id="grid" class="grid" aria-label="Battleship grid"></div>
+
+      <div class="legend">
+        <div class="chip hit">Red = Hit</div>
+        <div class="chip miss">Green = Miss</div>
+        <div class="chip idle">Navy = Unknown</div>
+      </div>
+
+      <div class="note">
+        Coordinates are <strong>A1</strong> – <strong>J10</strong>. Click a cell to fire.
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Turn history</h2>
+        <div class="small">Newest first</div>
+      </div>
+      <ol id="history" class="history"></ol>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
